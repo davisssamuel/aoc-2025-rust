@@ -1,0 +1,10 @@
+/target
+
+# macOS metadata
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+.zed/
+*.swp
