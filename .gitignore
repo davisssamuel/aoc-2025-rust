@@ -4,7 +4,6 @@
 .DS_Store
 
 # Editors
-.idea/
-.vscode/
-.zed/
+/.vscode
+/.zed
 *.swp
