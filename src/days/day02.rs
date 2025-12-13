@@ -15,13 +15,13 @@ fn part1(ranges: &Vec<String>) -> i64 {
         let start: i64 = ids[0].parse().expect("Not a valid number");
         let end: i64 = ids[1].parse().expect("Not a valid number");
 
-        for i in start..=end {
-            let id: String = i.to_string();
+        for n in start..=end {
+            let id: String = n.to_string();
             let len: usize = id.len();
             let half_len: usize = i32::div_euclid(len as i32, 2) as usize;
 
             if id[0..half_len] == id[half_len..len] {
-                count += i;
+                count += n;
             }
         }
     }
@@ -38,27 +38,25 @@ fn part2(ranges: &Vec<String>) -> i64 {
         let end: i64 = ids[1].parse().expect("Not a valid number");
 
         for n in start..=end {
-            if n % 2 != 0 {
-                continue;
-            };
+            let id: String = n.to_string();
 
-            // let id: String = n.to_string();
-            // let len: usize = id.len();
+            for i in 1..id.len() {
+                if id.len() % i != 0 {
+                    continue;
+                }
 
-            // let mut str_buffer: String = String::from("");
+                let pattern = &id[0..i];
+                let mut buf: String = String::new();
 
-            // for (_, c) in id.chars().enumerate() {
-            //     str_buffer.push(c);
-            //     let first_char: char = str_buffer
-            //         .chars()
-            //         .next()
-            //         .expect("String should not be empty");
-            //     if c == first_char && str_buffer == id[0..str_buffer.len()] {}
-            // }
+                while buf.len() < id.len() {
+                    buf.push_str(pattern);
+                }
 
-            // if id[0..half_len] == id[half_len..len] {
-            //     count += i;
-            // }
+                if buf[0..id.len()] == *id {
+                    count += n;
+                    break;
+                }
+            }
         }
     }
 
@@ -75,9 +73,9 @@ mod tests {
         assert_eq!(part1(&ranges), 1227775554);
     }
 
-    // #[test]
-    // fn test_part2() {
-    //     let lines = read_values("input/day01_ex.txt", ",");
-    //     assert_eq!(part2(&lines), 6);
-    // }
+    #[test]
+    fn test_part2() {
+        let ranges = read_values("input/day02_ex.txt", ",");
+        assert_eq!(part2(&ranges), 4174379265);
+    }
 }
